@@ -1,0 +1,98 @@
+--// Created by Ghazwan - Night_jazwan27 Edition
+local TweenService = game:GetService("TweenService")
+local CoreGui = game:GetService("CoreGui")
+local Lighting = game:GetService("Lighting")
+local players = game:GetService("Players")
+
+--// تنظيف الواجهات القديمة
+if CoreGui:FindFirstChild("Night_jazwan27_UI") then
+    CoreGui.Night_jazwan27_UI:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui", CoreGui)
+ScreenGui.Name = "Night_jazwan27_UI"
+
+local MainFrame = Instance.new("Frame", ScreenGui)
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+MainFrame.Position = UDim2.new(0.5, -125, 0.5, -75)
+MainFrame.Size = UDim2.new(0, 0, 0, 0) -- للأنيميشن
+MainFrame.Active = true
+MainFrame.Draggable = true 
+
+local MainStroke = Instance.new("UIStroke", MainFrame)
+MainStroke.Thickness = 3
+spawn(function()
+    local counter = 0
+    while wait() do
+        counter = counter + 0.01
+        MainStroke.Color = Color3.fromHSV(counter % 1, 1, 1)
+    end
+end)
+
+local MainCorner = Instance.new("UICorner", MainFrame)
+
+local Header = Instance.new("Frame", MainFrame)
+Header.Size = UDim2.new(1, 0, 0, 35)
+Header.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+local HeaderCorner = Instance.new("UICorner", Header)
+
+local Title = Instance.new("TextLabel", Header)
+Title.Size = UDim2.new(1, -40, 1, 0)
+Title.Position = UDim2.new(0, 10, 0, 0)
+Title.Text = "Night_jazwan27"
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.BackgroundTransparency = 1
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 14
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+--// زر الإغلاق (X)
+local CloseBtn = Instance.new("TextButton", Header)
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.Position = UDim2.new(1, -32, 0, 2)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(120, 0, 0)
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.new(1, 1, 1)
+CloseBtn.Font = Enum.Font.GothamBold
+Instance.new("UICorner", CloseBtn)
+
+CloseBtn.MouseButton1Click:Connect(function()
+    MainFrame:TweenSize(UDim2.new(0, 0, 0, 0), "In", "Back", 0.5, true)
+    wait(0.5)
+    ScreenGui:Destroy()
+end)
+
+local NightBtn = Instance.new("TextButton", MainFrame)
+NightBtn.Size = UDim2.new(0.8, 0, 0, 45)
+NightBtn.Position = UDim2.new(0.1, 0, 0.5, -5)
+NightBtn.Text = "تفعيل الوضع الليلي"
+NightBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+NightBtn.TextColor3 = Color3.new(1, 1, 1)
+NightBtn.Font = Enum.Font.GothamBold
+Instance.new("UICorner", NightBtn)
+
+local isNight = false
+
+NightBtn.MouseButton1Click:Connect(function()
+    isNight = not isNight
+    if isNight then
+        NightBtn.Text = "إرجاع النهار"
+        NightBtn.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+        
+        -- تحويل الوقت لليل
+        Lighting.ClockTime = 0 -- الساعة 12 ليلاً
+        Lighting.Brightness = 0.5
+        Lighting.OutdoorAmbient = Color3.fromRGB(50, 50, 50)
+    else
+        NightBtn.Text = "تفعيل الوضع الليلي"
+        NightBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+        
+        -- إرجاع الوقت الافتراضي للماب
+        Lighting.ClockTime = 14 -- الساعة 2 ظهراً
+        Lighting.Brightness = 2
+        Lighting.OutdoorAmbient = Color3.fromRGB(128, 128, 128)
+    end
+end)
+
+-- أنيميشن الفتح
+MainFrame:TweenSize(UDim2.new(0, 250, 0, 150), "Out", "Back", 0.6, true)
